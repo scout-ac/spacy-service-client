@@ -68,7 +68,7 @@ func main() {
 		panic(err)
 	}
 
-	doc, err := protojson.Marshal(&pb.Doc{
+	doc, err := protojson.MarshalOptions{EmitUnpopulated: true}.Marshal(&pb.Doc{
 		Ents:        response.Ents,
 		Sents:       response.Sents,
 		Sentiment:   response.Sentiment,
